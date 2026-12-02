@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineScope — Katalog Film</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <script src="js/data.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- 1. Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="CineScope Home">
+        <span class="brand-icon" aria-hidden="true">🎬</span>
+        <span class="brand-text">Cine<span>Scope</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <button type="button" class="nav-link is-active" data-nav="home">Home</button>
+        <button type="button" class="nav-link" data-nav="movies">Movies</button>
+        <button type="button" class="nav-link nav-watchlist" data-nav="watchlist">
+          Watchlist
+          <span class="watchlist-badge" id="watchlist-count" aria-label="Jumlah film di watchlist">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="container hero-content">
+        <span class="hero-eyebrow">Katalog Film Digital</span>
+        <h1 id="hero-title" class="hero-title">Jelajahi Film Pilihan Terbaik di CineScope</h1>
+        <p class="hero-description">
+          Temukan informasi film dari berbagai genre lengkap dengan rating, tahun rilis, sinopsis, dan simpan daftar tontonan favorit Anda dalam satu tempat.
+        </p>
+
+        <form class="search-form" id="search-form" role="search" aria-label="Pencarian judul film">
+          <label for="search-input" class="sr-only">Cari judul film</label>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Cari judul film (contoh: Interstellar, Parasite)..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary search-btn">Cari</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. Area Filter & Kontrol -->
+    <section class="controls-section" id="catalog-section" aria-label="Filter dan kontrol katalog">
+      <div class="container controls-inner">
+        <div class="genre-filters" id="genre-filters" role="group" aria-label="Filter berdasarkan genre">
+          <button type="button" class="filter-btn is-active" data-genre="All" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-genre="Action" aria-pressed="false">Action</button>
+          <button type="button" class="filter-btn" data-genre="Drama" aria-pressed="false">Drama</button>
+          <button type="button" class="filter-btn" data-genre="Comedy" aria-pressed="false">Comedy</button>
+          <button type="button" class="filter-btn" data-genre="Animation" aria-pressed="false">Animation</button>
+          <button type="button" class="filter-btn" data-genre="Sci-Fi" aria-pressed="false">Sci-Fi</button>
+        </div>
+
+        <div class="controls-meta">
+          <p class="results-summary" id="results-summary" aria-live="polite">Menampilkan 0 film</p>
+          <button type="button" class="btn btn-secondary reset-btn" id="reset-btn">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Area Katalog Film -->
+    <section class="catalog-section" aria-label="Daftar film">
+      <div class="container">
+        <p class="catalog-disclaimer" role="note">
+          Catatan: Seluruh angka rating pada katalog ini adalah <strong>Rating Contoh</strong> untuk keperluan prototipe (bukan data resmi).
+        </p>
+        <div class="movie-grid" id="movie-grid"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <p class="empty-state-title">Film tidak ditemukan</p>
+          <p class="empty-state-desc" id="empty-state-desc">
+            Coba ubah kata kunci pencarian atau pilih genre lain.
+          </p>
+          <button type="button" class="btn btn-secondary" id="empty-reset-btn">Tampilkan Semua Film</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. Modal Detail Film -->
+  <div class="modal-backdrop" id="movie-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Tutup detail film">
+        &times;
+      </button>
+      <div class="modal-body" id="modal-body">
+        <!-- Konten detail film dirender secara dinamis oleh js/ui.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">CineScope</p>
+      <p class="footer-note">
+        Website ini adalah prototipe katalog film untuk keperluan informasi dan eksplorasi data, bukan layanan streaming video.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
